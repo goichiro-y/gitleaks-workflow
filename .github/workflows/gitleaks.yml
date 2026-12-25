@@ -5,6 +5,11 @@ name: gitleaks
 # gitleaks の本体を配布ファイルから取って直接実行する。
 on:
   workflow_call:
+    inputs:
+      runs-on:
+        description: 動かすランナーのラベル。省くと GitHub のマシン。
+        type: string
+        default: ubuntu-latest
   push:
   workflow_dispatch:
 
@@ -16,7 +21,7 @@ env:
 
 jobs:
   scan:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runs-on || 'ubuntu-latest' }}
     steps:
       - name: gitleaks を取得して検証する
         working-directory: ${{ runner.temp }}
